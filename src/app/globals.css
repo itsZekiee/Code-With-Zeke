@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  /* Paper & Surfaces */
+  --bg-paper: #faf9f5;
+  --bg-paper-warm: #f4f1e8;
+  --bg-ruled-line: rgba(20, 20, 19, 0.065);
+  --bg-grid-dot: rgba(20, 20, 19, 0.11);
+  --surface-card: #ffffff;
+  --surface-ink: #171717;
+  --surface-ink-elevated: #222220;
+
+  /* Ink & Borders (WCAG AAA/AA compliant) */
+  --ink-primary: #141413;
+  --ink-secondary: #3f3f3b;
+  --ink-muted: #57534e;
+  --border-subtle: rgba(20, 20, 19, 0.12);
+  --border-strong: #141413;
+
+  /* Pastel Sticky & Tag Accents (paired with --ink-primary for >= 10:1 contrast) */
+  --pastel-yellow: #f7d154;
+  --pastel-blue: #c7d9f8;
+  --pastel-mint: #bde8cc;
+  --pastel-pink: #f7c6d0;
+  --pastel-peach: #fde2b8;
+  --accent-selection: #2563eb;
+
+  /* Radii & Shadows */
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --shadow-paper: 0 1px 2px rgba(20, 20, 19, 0.05), 0 8px 24px rgba(20, 20, 19, 0.06);
+  --shadow-polaroid: 0 10px 24px rgba(20, 20, 19, 0.12), 0 2px 6px rgba(20, 20, 19, 0.08);
+  --shadow-tactile: 3px 3px 0px #141413;
+}
+
+@theme inline {
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-hand: var(--font-caveat), cursive;
+  --color-paper: var(--bg-paper);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-sticky-yellow: var(--pastel-yellow);
+  --color-sticky-blue: var(--pastel-blue);
+  --color-sticky-mint: var(--pastel-mint);
+  --color-sticky-pink: var(--pastel-pink);
+  --color-sticky-peach: var(--pastel-peach);
+  --color-selection: var(--accent-selection);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #e7e5df;
+  color: var(--ink-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: #e7e5df;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Editorial Lined-Paper Canvas */
+.paper-ruled {
+  background-color: var(--bg-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    var(--bg-ruled-line) 31px,
+    var(--bg-ruled-line) 32px
+  );
+}
+
+/* Tactile Dot-Grid Canvas (Playground) */
+.paper-dots {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(var(--bg-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+/* Translucent Masking Tape Strip */
+.tape-strip {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 240, 0.86) 0%,
+    rgba(243, 236, 214, 0.78) 100%
+  );
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  box-shadow: 0 2px 4px rgba(20, 20, 19, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2.5px solid var(--accent-selection);
+  outline-offset: 2px;
+}
+
+/* Reduced motion guardrails */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tilt-card,
+  .tilt-sticker {
+    transform: none !important;
+    transition: none !important;
+  }
+}

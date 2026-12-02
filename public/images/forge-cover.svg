@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Forge design token compiler dashboard illustration">
+  <rect width="960" height="600" fill="#F7D154"/>
+  <!-- Browser Window -->
+  <g transform="translate(88, 66)">
+    <rect width="784" height="468" rx="18" fill="#FAF9F5" stroke="#141413" stroke-width="3"/>
+    <!-- Window Chrome -->
+    <rect width="784" height="44" rx="15" fill="#141413"/>
+    <rect y="22" width="784" height="22" fill="#141413"/>
+    <circle cx="26" cy="22" r="6" fill="#F87171"/>
+    <circle cx="46" cy="22" r="6" fill="#FBBF24"/>
+    <circle cx="66" cy="22" r="6" fill="#4ADE80"/>
+    <text x="104" y="26" font-family="monospace" font-size="12" fill="#FAF9F5">forge.robin.studio / tokens / v3.4.0</text>
+    <rect x="656" y="10" width="108" height="24" rx="12" fill="#BDE8CC"/>
+    <text x="710" y="26" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#141413">AA PASSED</text>
+    <!-- Left Column: Token Swatches -->
+    <text x="34" y="88" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#141413">DESIGN TOKEN COMPILER</text>
+    <text x="34" y="110" font-family="monospace" font-size="12" fill="#52524E">Figma Variables → Zod Schema → CSS + R2 Bundle</text>
+
+    <rect x="34" y="136" width="160" height="92" rx="12" fill="#C7D9F8" stroke="#141413" stroke-width="2"/>
+    <text x="48" y="164" font-family="monospace" font-weight="700" font-size="12" fill="#141413">--pastel-blue</text>
+    <text x="48" y="186" font-family="monospace" font-size="11" fill="#141413">#C7D9F8</text>
+    <text x="48" y="212" font-family="monospace" font-weight="700" font-size="11" fill="#141413">Ratio 12.1:1 AAA</text>
+
+    <rect x="210" y="136" width="160" height="92" rx="12" fill="#BDE8CC" stroke="#141413" stroke-width="2"/>
+    <text x="224" y="164" font-family="monospace" font-weight="700" font-size="12" fill="#141413">--pastel-mint</text>
+    <text x="224" y="186" font-family="monospace" font-size="11" fill="#141413">#BDE8CC</text>
+    <text x="224" y="212" font-family="monospace" font-weight="700" font-size="11" fill="#141413">Ratio 13.4:1 AAA</text>
+
+    <rect x="34" y="244" width="160" height="92" rx="12" fill="#FDE2B8" stroke="#141413" stroke-width="2"/>
+    <text x="48" y="272" font-family="monospace" font-weight="700" font-size="12" fill="#141413">--pastel-peach</text>
+    <text x="48" y="294" font-family="monospace" font-size="11" fill="#141413">#FDE2B8</text>
+    <text x="48" y="320" font-family="monospace" font-weight="700" font-size="11" fill="#141413">Ratio 14.2:1 AAA</text>
+
+    <rect x="210" y="244" width="160" height="92" rx="12" fill="#F7C6D0" stroke="#141413" stroke-width="2"/>
+    <text x="224" y="272" font-family="monospace" font-weight="700" font-size="12" fill="#141413">--pastel-pink</text>
+    <text x="224" y="294" font-family="monospace" font-size="11" fill="#141413">#F7C6D0</text>
+    <text x="224" y="320" font-family="monospace" font-weight="700" font-size="11" fill="#141413">Ratio 11.4:1 AAA</text>
+
+    <!-- Right Column: Code Output -->
+    <rect x="404" y="136" width="346" height="292" rx="14" fill="#141413"/>
+    <text x="424" y="168" font-family="monospace" font-size="12" fill="#F7D154">// compiled tokens.css</text>
+    <text x="424" y="196" font-family="monospace" font-size="12" fill="#FAF9F5">:root {</text>
+    <text x="440" y="220" font-family="monospace" font-size="12" fill="#C7D9F8">--bg-paper: #FAF9F5;</text>
+    <text x="440" y="244" font-family="monospace" font-size="12" fill="#BDE8CC">--ink-primary: #141413;</text>
+    <text x="440" y="268" font-family="monospace" font-size="12" fill="#FDE2B8">--radius-card: 16px;</text>
+    <text x="440" y="292" font-family="monospace" font-size="12" fill="#F7C6D0">--shadow-tactile: 4px 4px 0;</text>
+    <text x="424" y="316" font-family="monospace" font-size="12" fill="#FAF9F5">}</text>
+    <rect x="424" y="346" width="306" height="60" rx="10" fill="#262624"/>
+    <text x="440" y="370" font-family="monospace" font-size="11" fill="#BDE8CC">✓ Drizzle snapshot saved (#891f)</text>
+    <text x="440" y="392" font-family="monospace" font-size="11" fill="#A8A29E">✓ Published to R2 · TTFB 68ms</text>
+
+    <!-- Bottom adoption bar -->
+    <rect x="34" y="356" width="336" height="72" rx="12" fill="#FFFFFF" stroke="#141413" stroke-width="2"/>
+    <text x="50" y="382" font-family="monospace" font-weight="700" font-size="12" fill="#141413">COMPONENT ADOPTION · 94%</text>
+    <rect x="50" y="396" width="304" height="14" rx="7" fill="#E7E5E4"/>
+    <rect x="50" y="396" width="286" height="14" rx="7" fill="#141413"/>
+  </g>
+</svg>
