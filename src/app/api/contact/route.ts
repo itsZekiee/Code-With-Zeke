@@ -8,7 +8,7 @@ import {
   extractClientIp,
   hashClientSubnet,
 } from "@/lib/rate-limit";
-import { sendContactEmails } from "@/lib/email";
+import { EmailNotConfiguredError, sendContactEmails } from "@/lib/email";
 import { reportServerError } from "@/lib/observability";
 
 async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
@@ -106,16 +106,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         ok: true,
-        message: `Message received! ${SITE_PROFILE.responseExpectation}`,
+        message: `Message sent to ${SITE_PROFILE.email}! ${SITE_PROFILE.responseExpectation}`,
       },
       { status: 201 }
     );
   } catch (error) {
     reportServerError("api:contact", error);
+
+    const isUnconfigured = error instanceof EmailNotConfiguredError;
     return NextResponse.json(
       {
-        error:
-          "Our database or email provider is temporarily unavailable. Please use the direct email fallback below.",
+        error: isUnconfigured
+          ? "Live email delivery isn't connected on this server yet (missing GMAIL_APP_PASSWORD or RESEND_API_KEY). Click below to send your pre-filled message directly via email."
+          : "Our email provider is temporarily unavailable. Click below to send your pre-filled message directly via email.",
         fallbackEmail: SITE_PROFILE.email,
       },
       { status: 503 }

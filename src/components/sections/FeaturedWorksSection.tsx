@@ -267,6 +267,11 @@ export function FeaturedWorksSection({
                           href={`/projects/${project.slug}`}
                           aria-label={`Open ${project.title} case study`}
                           className="block overflow-hidden rounded-xl border-2 border-[var(--border-strong)] bg-[var(--bg-paper-warm)] shadow-md"
+                          style={
+                            project.caseMeta.coverBg
+                              ? { backgroundColor: project.caseMeta.coverBg }
+                              : undefined
+                          }
                         >
                           <div className="relative aspect-[16/10] w-full">
                             <Image
@@ -274,7 +279,13 @@ export function FeaturedWorksSection({
                               alt={`${project.title} case study preview`}
                               width={960}
                               height={600}
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                                project.caseMeta.coverFit === "contain"
+                                  ? "object-contain p-2"
+                                  : project.caseMeta.coverFit === "cover-left"
+                                    ? "object-cover object-left"
+                                    : "object-cover"
+                              }`}
                             />
                           </div>
                         </Link>

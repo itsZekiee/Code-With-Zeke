@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, notInArray } from "drizzle-orm";
 import { getDb } from "./index";
 import {
   experiences,
@@ -46,7 +46,12 @@ async function seed() {
     tagMap.set(inserted.name, inserted.id);
   }
 
-  // 2. Upsert projects, project_tags, and project_metrics
+  // 2. Remove stale projects and upsert current projects, project_tags, and project_metrics
+  const activeSlugs = FALLBACK_PROJECTS.map((project) => project.slug);
+  if (activeSlugs.length > 0) {
+    await db.delete(projects).where(notInArray(projects.slug, activeSlugs));
+  }
+
   for (const project of FALLBACK_PROJECTS) {
     const [upserted] = await db
       .insert(projects)

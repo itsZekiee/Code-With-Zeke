@@ -24,11 +24,15 @@ export interface ProjectCaseMeta {
   tools: string;
   attribution:
     | "Solo Build"
+    | "Open-Source Build"
+    | "Open-Source · Zypher Studio"
     | "Academic / Capstone Build"
     | "Non-Profit Campus Initiative"
     | "Community Mentorship Lead"
     | "Team / OJT Contribution";
   theme: "dark" | "yellow" | "paper";
+  coverFit?: "cover" | "cover-left" | "contain";
+  coverBg?: string;
   tradeoffs: Array<{
     title: string;
     decision: string;
@@ -237,75 +241,105 @@ export const PROJECT_CASE_META: Record<string, ProjectCaseMeta> = {
       },
     ],
   },
-  iconnect: {
-    role: "Full-Stack Developer & UI/UX Designer",
-    timeline: "Campus Initiative (PUP Santa Maria)",
-    team: "Student Non-Profit Team",
-    tools: "Web App, Relational DB, Role-Based Workflows",
-    attribution: "Non-Profit Campus Initiative",
-    theme: "paper",
+  colony: {
+    role: "Founder, Full-Stack Developer & UI Designer",
+    timeline: "2026 · Zypher Studio",
+    team: "CodeWithZeke & Zypher Studio",
+    tools: "React, TypeScript, Vite, Tailwind CSS, Interactive 3D",
+    attribution: "Open-Source · Zypher Studio",
+    theme: "dark",
+    coverFit: "cover",
     tradeoffs: [
       {
-        title: "Unified Campus Portal vs. Separate Office Tools",
+        title: "Specialized Ant-Species Agents vs. One Generalist Bot",
         decision:
-          "Consolidated student clearance, facility reservations, and grievance ticketing under one authenticated student account.",
+          "Split the suite into focused tracks—Red Team (Bullet Ant), Blue Team (Turtle Ant), Yellow Team (Carpenter & Leafcutter), and UI/UX & Frontend (Weaver Ant).",
         rationale:
-          "Removed repeated logins and let students track every office sign-off and ticket status in one place.",
+          "Scoped personas enforce clearer guardrails, deterministic CLI/API contracts, and cleaner output artifacts (SARIF, diffs, design tokens) than a single unconstrained prompt.",
       },
       {
-        title: "Status-First Mobile Views Over Dense Admin Tables",
+        title: "Interactive Live-3D Showcase Paired with Crisp CLI Docs",
         decision:
-          "Designed checklist cards for students while reserving filterable approval queues for office staff.",
+          "Anchored the landing experience around an orbitable 3D Colony Core unit alongside immediate quickstart commands and dispatch endpoint specs.",
         rationale:
-          "Most students check clearance progress on phones between classes, while staff process batches on desktop.",
+          "Gives engineers an unforgettable visual identity while keeping developer onboarding and agent inspection one click away.",
       },
     ],
   },
-  worktrack: {
-    role: "Full-Stack & Backend Developer",
-    timeline: "Full-Stack Build",
-    team: "Solo / Small Team Build",
-    tools: "REST API, Relational DB, Render Deployment",
-    attribution: "Solo Build",
+  "turtle-ant-defender": {
+    role: "Creator, Security Engineer & Full-Stack Developer",
+    timeline: "Dec 2026 · Zypher Studio",
+    team: "CodeWithZeke & Zypher Studio",
+    tools: "Go 1.22+, TypeScript, React, Read-Only Local API",
+    attribution: "Open-Source · Zypher Studio",
     theme: "yellow",
+    coverFit: "cover-left",
+    coverBg: "#0C0C0C",
     tradeoffs: [
       {
-        title: "Dedicated Statutory Calculation Module vs. Inline SQL",
+        title: "Zero-Dependency Go Orchestrator vs. Heavy Runtime Stack",
         decision:
-          "Isolated Philippine statutory deduction brackets (SSS, PhilHealth, Pag-IBIG, withholding tax) into a pure, testable service layer.",
+          "Built the core CLI scanner in pure Go 1.22+ paired with an optional TypeScript/React Web UI backed by a local read-only API server.",
         rationale:
-          "Made tax table updates straightforward and prevented floating-point rounding drift across payslips.",
+          "Produces a fast, portable binary with predictable CI/CD exit codes while still giving teams a rich visual report explorer when needed.",
       },
       {
-        title: "Declarative Render Configuration vs. Manual Server Setup",
+        title: "Strict Defensive-Only Scope & Automatic Secret Redaction",
         decision:
-          "Checked in repeatable Render build/start configuration and health-check routes.",
+          "Restricted runtime probes to loopback addresses unless explicitly allowlisted via --allow-host and redacted detected credentials before persisting reports.",
         rationale:
-          "Ensured clean staging/production deployments without undocumented server tweaks.",
+          "Prevents accidental offensive scanning or leaking sensitive keys into CI artifacts and shared diagnostic reports.",
       },
     ],
   },
-  devpaths: {
-    role: "Founder, Curriculum Designer & Mentor",
-    timeline: "Ongoing · Zypher Studio",
-    team: "Zypher Studio Developer Group",
-    tools: "Figma, Web Dev, C#, Java, Git/GitHub",
-    attribution: "Community Mentorship Lead",
+  "fun-shot-photo-booth": {
+    role: "Creator, Full-Stack Developer & UI Designer",
+    timeline: "Dec 2026",
+    team: "Solo Open-Source Build",
+    tools: "Next.js, TypeScript, HTML5 Canvas, ffmpeg.wasm, PostgreSQL, S3/R2, Resend",
+    attribution: "Open-Source Build",
     theme: "paper",
+    coverFit: "cover",
     tradeoffs: [
       {
-        title: "Project-Based Roadmaps vs. Lecture-Only Slides",
+        title: "In-Browser Canvas & ffmpeg.wasm Export vs. Server-Side Rendering",
         decision:
-          "Structured mentorship around small, shippable weekly builds in Web Dev, C#, and Java with guided code reviews.",
+          "Composed 1200×3200px dual-column photo strips and MP4 reels directly on the client with HTML5 Canvas and ffmpeg.wasm, backed by CORS-safe pre-signed object URLs.",
         rationale:
-          "Junior students retained fundamentals faster when debugging real pull requests and UI prototypes together.",
+          "Kept the entire app free and Hobby-tier friendly on Vercel with zero media-transcoding server bills while giving users instant PNG/JPG/MP4 downloads.",
       },
       {
-        title: "Consistent Visual Guides for Beginners",
+        title: "Privacy-First 48-Hour Auto-Cleanup & Mirrored Ghost Guide",
         decision:
-          "Created clear Figma templates and step-by-step track cards so newcomers could see prerequisites at a glance.",
+          "Layered a 4-tier viewfinder (mirrored ghost guide + slot cutout overlay) for Person 2 and enforced 48-hour session expiration via cron + R2 lifecycle rules.",
         rationale:
-          "Lowered intimidation for first-year IT students joining their first developer community.",
+          "Made remote pose-matching intuitive for long-distance duos while ensuring private raw captures never linger indefinitely in cloud storage.",
+      },
+    ],
+  },
+  "bullet-ant-attacker": {
+    role: "Creator, Security Engineer & Full-Stack Developer",
+    timeline: "Dec 2026 · Zypher Studio",
+    team: "CodeWithZeke & Zypher Studio",
+    tools: "Python, TypeScript, OPA (Rego), SQLite, Docker / gVisor, SARIF",
+    attribution: "Open-Source · Zypher Studio",
+    theme: "dark",
+    coverFit: "contain",
+    coverBg: "#191A1C",
+    tradeoffs: [
+      {
+        title: "Mandatory Scope Allowlists & Tier 3 [y/N] Gates vs. Unattended Scans",
+        decision:
+          "Enforced YAML scope manifests (bullet-ant.scope.yaml), OPA Rego policies, RPS caps, circuit breakers, and explicit human-in-the-loop approvals before active checks.",
+        rationale:
+          "Ensures adversarial diagnostics remain strictly within written Rules of Engagement and unconditionally blocks cloud metadata endpoints.",
+      },
+      {
+        title: "Sandboxed Tool Adapters & SHA-256 Hash-Chained Audit Logs",
+        decision:
+          "Isolated workers (Semgrep, Gitleaks, Trivy, OSV-Scanner, Playwright, Promptfoo) in rootless Docker/gVisor sandboxes and recorded runs in SQLite with SHA-256 hash chains.",
+        rationale:
+          "Delivers reproducible, tamper-evident compliance evidence and standardized JSON/SARIF/Markdown outputs for engineering triage.",
       },
     ],
   },
@@ -403,134 +437,182 @@ Designed a magazine-inspired layout that balances expressive coffee photography 
   },
   {
     id: "11111111-1111-4111-8111-111111111103",
-    slug: "iconnect",
-    title: "iConnect",
+    slug: "colony",
+    title: "Colony",
     subtitle:
-      "Non-profit campus portal for PUP Santa Maria Bulacan digitalizing clearance, facilities, and grievances.",
+      "Open-source AI agent suite uniting specialized ant-species agents for modern builders and security teams.",
     roleFocus: "both",
     summary:
-      "A student-centered non-profit web application replacing manual paper queues with digital student clearance tracking, facility reservations, and structured grievance ticketing.",
-    challengeMd: `### The Problem & Campus Friction
-Students and campus offices at PUP Santa Maria Bulacan handled clearance sign-offs, room bookings, and student concerns across disconnected paper forms.
+      "An Apache-2.0 open-source AI agent platform built by CodeWithZeke & Zypher Studio—pairing an interactive live-3D web showcase with specialized Red Team, Blue Team, Yellow Team, and UI/UX & Frontend agents.",
+    challengeMd: `### The Problem & Fragmented Agent Tooling
+Modern engineering and security teams juggle disconnected scripts for pre-launch hardening, authorized offensive testing, API contract syncing, and frontend accessibility audits.
 
-- **Long Clearance Queues:** Students had to walk between offices just to check whether a requirement was still pending.
-- **Reservation Conflicts:** Manual room logs made double-booked venues hard to catch early.
-- **Opaque Follow-Ups:** Submitted grievances lacked clear ticket numbers and status tracking.`,
-    solutionMd: `### UX Process & Workflow Digitalization
-Mapped student and office-staff journeys to turn three high-friction campus routines into transparent digital workflows.
+- **Unscoped Generalist Agents:** One-size-fits-all AI assistants lack clear authorization boundaries and deterministic CI/CD deliverables.
+- **Poor Developer Discoverability:** Security and builder tools rarely present clear CLI examples, dispatch APIs, and output artifacts in one cohesive interface.
+- **Disconnected Tracks:** Red Team, Blue Team, and Frontend workflows often run in silos without a shared remediation loop.`,
+    solutionMd: `### UX Process & Specialized Agent Architecture
+Designed **Colony** around a memorable ant-species taxonomy where each agent has a distinct mission, workflow stage, and safety boundary.
 
-- **Student Clearance Tracker:** Clear checklist showing each required office and live approval status.
-- **Conflict-Aware Facility Booking:** Structured time-slot reservation requests with admin approval states.
-- **Grievance Ticketing:** Trackable ticket IDs routing student concerns to the appropriate campus office.`,
+- **Four Purpose-Built Tracks:** Organized agents across **Red Team** (Bullet Ant), **Blue Team** (Turtle Ant, Trap-Jaw Ant, Honeypot Ant), **Yellow Team** (Carpenter Ant, Leafcutter Ant), and **UI/UX & Frontend** (Weaver Ant).
+- **Interactive Live-3D Showcase:** Built an orbitable 3D Colony Core centerpiece with light/dark theme switching, unit stepping, and clear visual hierarchy.
+- **Actionable Developer Onboarding:** Surfaced ready-to-run CLI invocations, REST dispatch endpoints, and structured outputs (SARIF, JSON, diffs, design tokens) directly in the UI.`,
     architectureMd: `### System Architecture & Tech Stack
-- **Role-Based Access Control:** Separate views and permissions for Students, Office Approvers, and Campus Administrators.
-- **Relational Workflow Schema:** Normalized tables linking student profiles, clearance sign-off items, facility bookings, and ticket status logs.
-- **Responsive Web UI:** Built mobile-first so students can check clearance and ticket updates on campus Wi-Fi or mobile data.`,
-    coverImageUrl: "/images/iconnect.svg",
-    liveUrl: null,
-    repoUrl: "https://github.com/itsZekiee",
+- **Frontend:** **React**, **TypeScript**, **Vite**, and **Tailwind CSS** powering the responsive web platform and theme-aware documentation views.
+- **Interactive 3D:** Real-time orbitable 3D Colony Core showcase with double-click reset and smooth hardware-accelerated controls.
+- **Ecosystem Integration:** Unified hub connecting standalone open-source agents (**Turtle Ant - Defender**, **Bullet Ant - Attacker**, and upcoming builder units) under an **Apache-2.0** license, deployed on **Vercel**.`,
+    coverImageUrl: "/images/colony.png",
+    liveUrl: "https://colony-open-source-ai-agent-suite.vercel.app/",
+    repoUrl: "https://github.com/itsZekiee/Colony-Open-Source-AI-Agent-Suite",
     featured: true,
     sortOrder: 3,
-    publishedAt: "2025-10-15T00:00:00.000Z",
+    publishedAt: "2026-12-12T00:00:00.000Z",
     tags: [
-      { id: "t6", name: "Full-Stack + UI", category: "role" },
-      { id: "t10", name: "Non-Profit", category: "ui" },
-      { id: "t11", name: "RBAC Workflows", category: "tech" },
-      { id: "t12", name: "UI/UX Design", category: "ui" },
+      { id: "t10", name: "Full-Stack + UI", category: "role" },
+      { id: "t11", name: "React / TypeScript", category: "tech" },
+      { id: "t12", name: "AI Agent Suite", category: "tech" },
+      { id: "t13", name: "Live 3D UI", category: "ui" },
+      { id: "t14", name: "Apache-2.0", category: "ui" },
     ],
     metrics: [
-      { id: "m7", label: "Core workflows", value: "3", tone: "blue" },
-      { id: "m8", label: "Campus scope", value: "PUP-SM", tone: "peach" },
-      { id: "m9", label: "Paper forms replaced", value: "Digital", tone: "mint" },
+      { id: "m7", label: "Agent tracks", value: "4", tone: "blue" },
+      { id: "m8", label: "Interactive core", value: "Live 3D", tone: "peach" },
+      { id: "m9", label: "License", value: "Apache-2.0", tone: "mint" },
     ],
-    caseMeta: PROJECT_CASE_META.iconnect,
+    caseMeta: PROJECT_CASE_META.colony,
   },
   {
     id: "11111111-1111-4111-8111-111111111104",
-    slug: "worktrack",
-    title: "WorkTrack",
+    slug: "turtle-ant-defender",
+    title: "Turtle Ant - Defender",
     subtitle:
-      "Time management and payroll system with REST API architecture and statutory tax deductions.",
+      "Open-source defensive-only cybersecurity testing and diagnostic agent across 10 priority-ranked security categories.",
     roleFocus: "fullstack",
     summary:
-      "Full-stack attendance and payroll application automating shift tracking, Philippine statutory tax deduction calculations, and repeatable Render deployment workflows.",
-    challengeMd: `### The Problem & Payroll Accuracy
-Manual timesheet aggregation and spreadsheet-based statutory deductions are error-prone and difficult to audit.
+      "A blue-team Go CLI orchestrator and TypeScript/React Web UI that audits source code, configs, dependencies, and authorized runtime behavior—auto-redacting leaked secrets and generating actionable reports.",
+    challengeMd: `### The Problem & Pre-Launch Security Blind Spots
+Developers shipping fast often miss authorization gaps, leaked secrets, dependency CVEs, or unsafe cookie/CORS defaults until after deployment.
 
-- **Calculation Drift:** Mixing overtime rules with statutory brackets (SSS, PhilHealth, Pag-IBIG, withholding tax) leads to inconsistent payslips.
-- **Tight Coupling:** Hardcoding payroll math inside UI forms makes updates brittle.
-- **Deployment Friction:** Environments break when build commands and env vars aren't standardized.`,
-    solutionMd: `### Engineering & Clean API Design
-Structured WorkTrack around clean REST endpoints and transparent payslip breakdowns.
+- **Noisy Point Tools:** Stitching together separate linters, secret scanners, and header checkers creates fragmented output with inconsistent severity rankings.
+- **Accidental Secret Exposure:** Naive scanners dump raw discovered tokens straight into CI logs and report files.
+- **Unsafe Active Probing:** Many security tools blur the line between defensive diagnostics and destructive offensive payloads.`,
+    solutionMd: `### Engineering & Defensive-Only Diagnostic Workflow
+Built **Turtle Ant - Defender** as a strictly blue-hat diagnostic agent with an interactive terminal menu and local Web UI.
 
-- **Timesheet & Shift Logging:** Validated clock-in/out records with supervisor approval states.
-- **Statutory Deduction Engine:** Dedicated calculation layer generating itemized gross-to-net payslip previews.
-- **Cloud-Ready Delivery:** Configured Render deployment settings and health checks for reliable hosting.`,
+- **10 Priority-Ranked Categories:** Maps every finding across Broken Access Control, Leaked Secrets, Injection Flaws, Supply Chain, Auth/Sessions, SSRF/Uploads, Business Logic, Race Conditions, Crypto/Transport, and Deserialization/CSRF.
+- **Built-In Safety Guardrails:** Never executes offensive exploits, automatically redacts detected secrets before writing reports, and confines runtime checks to loopback hosts unless allowlisted via \`--allow-host\`.
+- **Interactive CLI + Local Web UI:** Supports direct scanning of local directories or pasted Git repositories, synthetic 10-category sample reports, baseline/allowlist management, and CI/CD exit codes.`,
     architectureMd: `### System Architecture & Tech Stack
-- **REST API Architecture:** Resource-oriented endpoints for employees, timesheets, payroll runs, and payslips with input validation.
-- **Relational Persistence:** Structured schema enforcing referential integrity between shifts, pay periods, and deduction snapshots.
-- **Deployment:** Configured for **Render** with environment-driven secrets and repeatable production builds.`,
-    coverImageUrl: "/images/worktrack.svg",
+- **CLI Orchestrator:** **Go 1.22+** core with zero external Go dependencies in Phase 1, delivering fast static, config, dependency, and defensive runtime scans.
+- **Local Web UI & API:** **TypeScript & React** diagnostic dashboard served via a local read-only API server (\`serve\` command) for interactive report review.
+- **CI/CD & Artifacts:** Structured diagnostic outputs, baseline suppression workflows, and deterministic exit codes for automated release gating.`,
+    coverImageUrl: "/images/turtle-ant-defender.png",
     liveUrl: null,
-    repoUrl: "https://github.com/itsZekiee",
+    repoUrl: "https://github.com/itsZekiee/Turtle-Ant-Defender",
     featured: true,
     sortOrder: 4,
-    publishedAt: "2025-08-20T00:00:00.000Z",
+    publishedAt: "2026-12-11T00:00:00.000Z",
     tags: [
-      { id: "t1", name: "Full-Stack", category: "role" },
-      { id: "t13", name: "REST API", category: "tech" },
-      { id: "t14", name: "Payroll Logic", category: "tech" },
-      { id: "t15", name: "Render", category: "tech" },
+      { id: "t15", name: "Full-Stack", category: "role" },
+      { id: "t16", name: "Go CLI", category: "tech" },
+      { id: "t17", name: "TypeScript / React", category: "tech" },
+      { id: "t18", name: "Blue Team Security", category: "tech" },
     ],
     metrics: [
-      { id: "m10", label: "API architecture", value: "REST", tone: "blue" },
-      { id: "m11", label: "Deduction engine", value: "Statutory", tone: "peach" },
-      { id: "m12", label: "Cloud deploy", value: "Render", tone: "mint" },
+      { id: "m10", label: "Security categories", value: "10", tone: "blue" },
+      { id: "m11", label: "Core stack", value: "Go + TS", tone: "peach" },
+      { id: "m12", label: "Guardrail posture", value: "Blue-Hat", tone: "mint" },
     ],
-    caseMeta: PROJECT_CASE_META.worktrack,
+    caseMeta: PROJECT_CASE_META["turtle-ant-defender"],
   },
   {
     id: "11111111-1111-4111-8111-111111111105",
-    slug: "devpaths",
-    title: "DevPaths – Future Developers",
+    slug: "fun-shot-photo-booth",
+    title: "Fun Shot Photo Booth",
     subtitle:
-      "Zypher Studio mentorship program training junior students in web development, C#, and Java.",
-    roleFocus: "ui",
+      "Free, open-source dual-column (2×4, 1200×3200px) social photobooth web app for friends and long-distance duos.",
+    roleFocus: "both",
     summary:
-      "Founded and designed structured learning tracks, Figma UI workshops, and hands-on coding mentorship helping junior IT students bridge classroom theory and real-world software builds.",
-    challengeMd: `### The Problem & Student Learning Gap
-Many first- and second-year IT students struggle to connect introductory syntax with building real web and desktop applications.
+      "Built with Next.js, TypeScript, HTML5 Canvas, and ffmpeg.wasm—Person 1 shoots four poses on the left, invites a friend via link or automated email to pose-match on the right, customizes frames/fonts/audio, and exports PNG/JPG/MP4 right in the browser.",
+    challengeMd: `### The Problem & Long-Distance Photobooth Friction
+Friends and long-distance duos love physical photobooth strips, yet existing web photobooths are single-user, paywalled, or strip away creative frame customization.
 
-- **Overwhelming Roadmaps:** Beginners bounce between tutorials without a structured path or feedback loop.
-- **Design-to-Code Gap:** Student projects often skip wireframing, accessibility, and clean component structure.`,
-    solutionMd: `### Curriculum Design & Hands-On Mentorship
-Under **Zypher Studio Developer Group**, we launched three focused mentorship tracks with visual guides and peer code reviews.
+- **Hard to Pose-Match Remotely:** Without a live visual reference, a second person shooting later cannot align gestures, framing, or eye lines across columns.
+- **CORS & Media Export Pitfalls:** Compositing cloud-hosted photos with custom transparent PNG frames and audio into crisp downloads often taints HTML5 canvases or requires costly backend video servers.
+- **Privacy Concerns:** Raw webcam captures should not stay publicly accessible or linger indefinitely in cloud storage.`,
+    solutionMd: `### UX Process & Dual-Column Capture Experience
+Crafted an editorial, zero-paywall photobooth flow engineered around collaboration, tactile frames, and browser-native exports.
 
-- **Web Dev & UI Track:** Taught Figma wireframing, semantic HTML/CSS, Tailwind, and JavaScript fundamentals.
-- **C# & Java Tracks:** Guided object-oriented foundations, problem solving, and structured mini-projects.
-- **Peer Review Culture:** Introduced Git/GitHub pull requests and constructive UI/code critiques early.`,
-    architectureMd: `### Program Structure & Delivery
-- **3 Core Tracks:** Modular syllabi spanning **Web Development**, **C#**, and **Java**.
-- **Design & Repo Templates:** Reusable Figma starter kits and GitHub starter repositories so mentees focus on core concepts.
-- **Community Ops:** Weekly coding clinics, showcase sessions, and collaborative student capstone builds.`,
-    coverImageUrl: "/images/devpaths.svg",
-    liveUrl: null,
-    repoUrl: "https://github.com/itsZekiee",
+- **4-Layer Pose-Matching Viewfinder:** Person 2 shoots \`R1\`–\`R4\` using a live video feed, adjustable horizontally mirrored ghost guide (\`0–60%\` opacity + blend toggle), locked slot frame cutout overlay, and HUD controls.
+- **Frame Studio & Automated Invites:** Supports custom transparent PNG frame uploads, font & caption styling, song snippet attachment, private \`/b/{slug}\` invite links, and automated **Resend** invite & thank-you emails.
+- **Instant Client-Side Exports:** Renders high-res \`1200×3200px\` **PNG / JPG** strips and **MP4** videos directly in the browser with optional opt-in to the community gallery.`,
+    architectureMd: `### System Architecture & Tech Stack
+- **Application & UI:** **Next.js**, **TypeScript**, **Tailwind CSS**, and **HTML5 Canvas** with locked \`FrameManifest\` crop geometry and CORS-safe image loading.
+- **In-Browser Media Engine:** **ffmpeg.wasm** bundled for client-side MP4 video + audio muxing with zero server transcoding load.
+- **Backend, Storage & Lifecycle:** **PostgreSQL** (Supabase/Neon in prod, zero-config PGlite locally), **S3 / Cloudflare R2** private pre-signed URLs, **Resend** transactional email, and automated **48-hour cleanup** via Vercel Cron, GitHub Actions, and bucket lifecycle rules.`,
+    coverImageUrl: "/images/fun-shot-photo-booth.png",
+    liveUrl: "https://fun-shot.vercel.app/",
+    repoUrl: "https://github.com/itsZekiee/Fun-Shot-Photo-Booth-Web-App",
     featured: true,
     sortOrder: 5,
-    publishedAt: "2025-06-10T00:00:00.000Z",
+    publishedAt: "2026-12-06T00:00:00.000Z",
     tags: [
-      { id: "t16", name: "UI & Systems", category: "role" },
-      { id: "t17", name: "Mentorship", category: "ui" },
-      { id: "t18", name: "Web Dev · C# · Java", category: "tech" },
-      { id: "t19", name: "Figma", category: "ui" },
+      { id: "t19", name: "Full-Stack + UI", category: "role" },
+      { id: "t20", name: "Next.js / TypeScript", category: "tech" },
+      { id: "t21", name: "HTML5 Canvas", category: "ui" },
+      { id: "t22", name: "ffmpeg.wasm", category: "tech" },
+      { id: "t23", name: "PostgreSQL / R2", category: "tech" },
     ],
     metrics: [
-      { id: "m13", label: "Core tracks", value: "3", tone: "mint" },
-      { id: "m14", label: "Community", value: "Zypher", tone: "blue" },
-      { id: "m15", label: "Focus", value: "Web/C#/Java", tone: "pink" },
+      { id: "m13", label: "Strip layout", value: "2×4 HD", tone: "mint" },
+      { id: "m14", label: "Browser export", value: "PNG/MP4", tone: "blue" },
+      { id: "m15", label: "Auto-cleanup TTL", value: "48h", tone: "pink" },
     ],
-    caseMeta: PROJECT_CASE_META.devpaths,
+    caseMeta: PROJECT_CASE_META["fun-shot-photo-booth"],
+  },
+  {
+    id: "11111111-1111-4111-8111-111111111106",
+    slug: "bullet-ant-attacker",
+    title: "Bullet Ant - Attacker",
+    subtitle:
+      "Open-source AI agent for authorized cybersecurity attack testing and 9-domain diagnostics with Tier 1–3 guardrails.",
+    roleFocus: "fullstack",
+    summary:
+      "An open-source Python & TypeScript authorized security diagnostic and triage workbench covering web, API, auth, supply chain, cloud/container, and conditional AI/LLM flaws—backed by OPA Rego policies, scope allowlists, sandboxed workers, and SHA-256 audit logs.",
+    challengeMd: `### The Problem & Guardrails for Offensive Testing
+Automated security agents can accelerate vulnerability discovery, yet running active tests without strict scope enforcement risks out-of-bounds traffic, noisy false positives, and missing audit trails.
+
+- **Scope Creep & Rate Spikes:** Unbounded scanners can hit unauthorized hosts, cloud metadata endpoints, or overwhelm staging APIs.
+- **Fragmented Domain Coverage:** Assessing access control, secrets, XSS/injection, OpenAPI business logic, IaC posture, and LLM prompt boundaries usually requires half a dozen separate workflows.
+- **Compliance & Triage Gaps:** Security teams need human approval checkpoints and verifiable audit integrity before acting on findings.`,
+    solutionMd: `### Engineering & Authorized-Use Guardrail Architecture
+Engineered **Bullet Ant - Attacker** around strict safety gates by default, pairing a rich interactive terminal workbench with a Web Triage & Approval Dashboard.
+
+- **9 Vulnerability Domains:** Orchestrates specialized workers across Broken Access Control, Leaked Secrets, XSS & Injection, Auth/Session Hygiene, Supply Chain CVEs, SSRF & Webhooks, API/Business Logic, Cloud/Container Posture, and conditional AI/LLM Feature Attacks.
+- **Multi-Layer Guardrails:** Enforces \`bullet-ant.scope.yaml\` origin/path allowlists, Rules of Engagement (ROE) windows, **Open Policy Agent (Rego)** rules, RPS caps, circuit breakers, and mandatory Tier 3 \`[y/N]\` human approvals.
+- **Auditable Triage Outputs:** Tracks scan runs in SQLite with tamper-evident **SHA-256 hash-chained audit logs** and exports **JSON, SARIF, and Markdown** reports.`,
+    architectureMd: `### System Architecture & Tech Stack
+- **Core Orchestrator & Policy:** **Python** diagnostic engine with **Open Policy Agent (Rego)** guardrail evaluation and **SQLite** run & audit persistence.
+- **Web Triage Dashboard:** **TypeScript** interface for inspecting findings, attestations, sandbox plans, and Tier 1–3 approval states.
+- **Sandboxed Adapters:** Isolated rootless **Docker / gVisor / Firecracker** worker execution wrapping industry adapters including \`Semgrep\`, \`Gitleaks\`, \`OSV-Scanner\`, \`Trivy\`, \`Checkov\`, \`Playwright\`, \`Schemathesis\`, \`Promptfoo\`, and \`Garak\`.`,
+    coverImageUrl: "/images/bullet-ant-attacker.png",
+    liveUrl: null,
+    repoUrl: "https://github.com/itsZekiee/Bullet-Ant-Agent",
+    featured: true,
+    sortOrder: 6,
+    publishedAt: "2026-12-11T00:00:00.000Z",
+    tags: [
+      { id: "t24", name: "Full-Stack", category: "role" },
+      { id: "t25", name: "Python", category: "tech" },
+      { id: "t26", name: "TypeScript", category: "tech" },
+      { id: "t27", name: "OPA / Rego", category: "tech" },
+      { id: "t28", name: "Red Team Guardrails", category: "tech" },
+    ],
+    metrics: [
+      { id: "m16", label: "Attack domains", value: "9", tone: "peach" },
+      { id: "m17", label: "Approval gates", value: "Tier 1–3", tone: "blue" },
+      { id: "m18", label: "Audit integrity", value: "SHA-256", tone: "mint" },
+    ],
+    caseMeta: PROJECT_CASE_META["bullet-ant-attacker"],
   },
 ];
 

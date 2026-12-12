@@ -167,7 +167,14 @@ export default async function CaseStudyPage({
 
         {/* Hero Visual */}
         <Reveal className="mt-10">
-          <div className="overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-white shadow-[var(--shadow-tactile)]">
+          <div
+            className="overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-white shadow-[var(--shadow-tactile)]"
+            style={
+              project.caseMeta.coverBg
+                ? { backgroundColor: project.caseMeta.coverBg }
+                : undefined
+            }
+          >
             <div className="relative aspect-[16/10] w-full">
               <Image
                 src={project.coverImageUrl}
@@ -175,7 +182,13 @@ export default async function CaseStudyPage({
                 width={960}
                 height={600}
                 priority
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${
+                  project.caseMeta.coverFit === "contain"
+                    ? "object-contain p-3"
+                    : project.caseMeta.coverFit === "cover-left"
+                      ? "object-cover object-left"
+                      : "object-cover"
+                }`}
               />
             </div>
           </div>

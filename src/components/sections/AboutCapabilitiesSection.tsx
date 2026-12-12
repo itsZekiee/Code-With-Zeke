@@ -48,7 +48,7 @@ const SKILL_NOTES: Record<string, string> = {
   Firebase:
     "Rapid auth and real-time document sync for prototype web apps.",
   "REST APIs":
-    "Resource-oriented endpoints, input validation, and statutory payroll computation in WorkTrack.",
+    "Resource-oriented endpoints, strict payload validation, and read-only/dispatch APIs across Fun Shot, Colony, and Turtle Ant.",
   "Git / GitHub & Linux":
     "Branching/PR code reviews, CLI workflows, and security-conscious server environments.",
 };

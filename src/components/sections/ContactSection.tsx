@@ -336,10 +336,14 @@ export function ContactSection() {
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <a
-                      href={`mailto:${SITE_PROFILE.email}?subject=Portfolio%20Inquiry`}
+                      href={`mailto:${SITE_PROFILE.email}?subject=${encodeURIComponent(
+                        `[Code With Zeke · ${inquiryType.toUpperCase()}] Inquiry from ${senderName || "Portfolio Visitor"}`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${senderName}\nEmail: ${senderEmail}\nInquiry Type: ${inquiryType}\nBudget: ${budgetRange || "Not specified"}\n\n${message}`
+                      )}`}
                       className="rounded-md border border-[var(--border-strong)] bg-[var(--pastel-mint)] px-3 py-1.5 font-mono text-xs font-bold"
                     >
-                      Email {SITE_PROFILE.email}
+                      Open Pre-Filled Email to {SITE_PROFILE.email}
                     </a>
                     <button
                       type="button"
